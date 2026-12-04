@@ -1,6 +1,6 @@
 # This Day
 
-> One addictive historical moment every day — delivered to your Even Realities Glasses glasses.
+> One addictive historical moment every day — delivered to your Even Realities G2 glasses.
 
 **This Day** is a daily history ritual that surfaces a single, carefully curated historical event based on the current UTC date. Each "artifact" is researched from live sources, scored and written by AI, then rendered in two complementary modes: a richly styled WebView companion for your phone and a manual-paginated HUD you can read directly on your glasses.
 
@@ -79,13 +79,18 @@ npm run pack
 | `npm run dev`         | Concurrently runs `qr`, Vite (`:5173`), and the Worker (`:3001`) |
 | `npm run qr`          | Generates a QR code to scan with the Even App on your iPhone     |
 | `npm run server`      | Runs the Hono Worker locally via Wrangler                        |
+| `npm run emulator`    | Opens the Even Hub simulator (a native desktop window) against `http://localhost:5173/`; needs `npm run dev` already running and uses the simulator version pinned in this app's `devDependencies` |
 | `npm run backfill`    | Generates and optionally uploads all `MM-DD` artifacts           |
 | `npm run reset:today` | Clears today's cache and regenerates the artifact (local only)   |
+| `npm run d1:local`    | Applies `server/schema.sql` to the local D1 database (optional; the Worker also creates its tables on first use) |
+| `npm test`            | Runs the Vitest suite once                                       |
+| `npm run test:watch`  | Runs Vitest in watch mode                                        |
+| `npm run typecheck`   | Type-checks without emitting (`tsc --noEmit`)                    |
 | `npm run pack`        | Builds the app and produces `this-day.ehpk`                      |
 
 ### Worker secrets (local dev)
 
-Create `.dev.vars` in the app root:
+Copy `.dev.vars.example` to `.dev.vars` in the app root and set `OPENROUTER_API_KEY` (the example also lists optional overrides such as the OpenRouter models, `ACCESS_PHASE`, `TRIAL_DAYS`, `PAYMENTS_PROVIDER` and `APP_BASE_URL`):
 
 ```
 OPENROUTER_API_KEY=your_key_here
